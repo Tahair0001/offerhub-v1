@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Offers - OfferHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .offers-page {
+            display: flex;
+            gap: 20px;
+            padding: 30px 0;
+        }
+        .filters-sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px;
+            border-radius: 4px;
+            height: fit-content;
+            position: sticky;
+            top: 80px;
+        }
+        .filters-sidebar h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+        .filter-group {
+            margin-bottom: 25px;
+        }
+        .filter-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+        .filter-group select, .filter-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 2px;
+        }
+        .offers-content {
+            flex: 1;
+        }
+        .offers-header {
+            background: white;
+            padding: 20px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .offers-count {
+            font-size: 18px;
+            font-weight: 500;
+        }
+        .sort-options select {
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 2px;
+        }
+        @media (max-width: 768px) {
+            .offers-page {
+                flex-direction: column;
+            }
+            .filters-sidebar {
+                width: 100%;
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Same as index.html) -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html" style="text-decoration: none; color: white;">
+                        <h1><i class="fas fa-tag"></i> OfferHub</h1>
+                        <p class="tagline">Explore Local Deals</p>
+                    </a>
+                </div>
+                
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search for offers, shops, products...">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <nav class="nav-menu">
+                    <a href="login.html" id="loginBtn" class="nav-link">Login</a>
+                    <a href="profile.html" id="userProfile" class="nav-link" style="display:none;">
+                        <i class="fas fa-user"></i> <span id="userName"></span>
+                    </a>
+                    <a href="cart.html" class="nav-link">
+                        <i class="fas fa-shopping-cart"></i> Cart
+                        <span class="cart-badge" id="cartBadge">0</span>
+                    </a>
+                    <a href="vendor-dashboard.html" class="nav-link vendor-link" style="display:none;">
+                        <i class="fas fa-store"></i> Vendor
+                    </a>
+                    <button id="logoutBtn" class="btn-logout" style="display:none;">Logout</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="offers-page">
+            <!-- Filters Sidebar -->
+            <aside class="filters-sidebar">
+                <h3><i class="fas fa-filter"></i> Filters</h3>
+                
+                <div class="filter-group">
+                    <label for="categoryFilter">Category</label>
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="priceMin">Min Price (₹)</label>
+                    <input type="number" id="priceMin" placeholder="0">
+                </div>
+                
+                <div class="filter-group">
+                    <label for="priceMax">Max Price (₹)</label>
+                    <input type="number" id="priceMax" placeholder="10000">
+                </div>
+                
+                <div class="filter-group">
+                    <label for="discountFilter">Minimum Discount (%)</label>
+                    <select id="discountFilter">
+                        <option value="0">All Offers</option>
+                        <option value="10">10% or more</option>
+                        <option value="20">20% or more</option>
+                        <option value="30">30% or more</option>
+                        <option value="50">50% or more</option>
+                    </select>
+                </div>
+                
+                <button class="btn-primary" onclick="applyFilters()" style="width: 100%; margin-top: 10px;">
+                    Apply Filters
+                </button>
+                <button class="btn-logout" onclick="clearFilters()" style="width: 100%; margin-top: 10px;">
+                    Clear Filters
+                </button>
+            </aside>
+            
+            <!-- Offers Content -->
+            <main class="offers-content">
+                <div class="offers-header">
+                    <div class="offers-count">
+                        <span id="offersCount">0</span> Offers Available
+                    </div>
+                    <div class="sort-options">
+                        <label>Sort by:</label>
+                        <select id="sortBy" onchange="loadOffers()">
+                            <option value="discount_desc">Highest Discount</option>
+                            <option value="price_asc">Price: Low to High</option>
+                            <option value="price_desc">Price: High to Low</option>
+                            <option value="newest">Newest First</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="offers-grid" id="offersGrid">
+                    <div class="loading"><div class="spinner"></div></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About OfferHub</h3>
+                    <p>Your one-stop platform to discover local deals and offers from vendors near you.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="offers.html">Browse Offers</a></li>
+                        <li><a href="vendor-dashboard.html">Become a Vendor</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 OfferHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Get URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const searchQuery = urlParams.get('search');
+        const categoryParam = urlParams.get('category');
+        
+        // Load categories for filter
+        async function loadCategories() {
+            try {
+                const { data: categories, error } = await supabaseClient
+                    .from('categories')
+                    .select('*')
+                    .order('name');
+                
+                if (error) throw error;
+                
+                const categoryFilter = document.getElementById('categoryFilter');
+                categories.forEach(cat => {
+                    const option = document.createElement('option');
+                    option.value = cat.id;
+                    option.textContent = cat.name;
+                    if (categoryParam === cat.id) option.selected = true;
+                    categoryFilter.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error loading categories:', error);
+            }
+        }
+        
+        // Load offers with filters
+        async function loadOffers() {
+            const offersGrid = document.getElementById('offersGrid');
+            offersGrid.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+            
+            try {
+                let query = supabaseClient
+                    .from('offers')
+                    .select(`
+                        *,
+                        vendors (
+                            shop_name,
+                            shop_address,
+                            shop_latitude,
+                            shop_longitude
+                        )
+                    `)
+                    .eq('is_active', true)
+                    .gte('valid_until', new Date().toISOString());
+                
+                // Apply filters
+                const categoryFilter = document.getElementById('categoryFilter').value;
+                const priceMin = document.getElementById('priceMin').value;
+                const priceMax = document.getElementById('priceMax').value;
+                const discountFilter = document.getElementById('discountFilter').value;
+                
+                if (categoryParam || categoryFilter) {
+                    query = query.eq('category_id', categoryParam || categoryFilter);
+                }
+                
+                if (priceMin) {
+                    query = query.gte('discount_price', parseFloat(priceMin));
+                }
+                
+                if (priceMax) {
+                    query = query.lte('discount_price', parseFloat(priceMax));
+                }
+                
+                if (discountFilter && discountFilter !== '0') {
+                    query = query.gte('discount_percentage', parseInt(discountFilter));
+                }
+                
+                // Apply sorting
+                const sortBy = document.getElementById('sortBy').value;
+                switch(sortBy) {
+                    case 'discount_desc':
+                        query = query.order('discount_percentage', { ascending: false });
+                        break;
+                    case 'price_asc':
+                        query = query.order('discount_price', { ascending: true });
+                        break;
+                    case 'price_desc':
+                        query = query.order('discount_price', { ascending: false });
+                        break;
+                    case 'newest':
+                        query = query.order('created_at', { ascending: false });
+                        break;
+                }
+                
+                const { data: offers, error } = await query;
+                
+                if (error) throw error;
+                
+                // Filter by search query if present
+                let filteredOffers = offers;
+                if (searchQuery) {
+                    filteredOffers = offers.filter(offer => 
+                        offer.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                        offer.description?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                        offer.vendors.shop_name.toLowerCase().includes(searchQuery.toLowerCase())
+                    );
+                    document.getElementById('searchInput').value = searchQuery;
+                }
+                
+                document.getElementById('offersCount').textContent = filteredOffers.length;
+                
+                if (filteredOffers.length === 0) {
+                    offersGrid.innerHTML = '<div style="text-align:center; padding: 50px;"><p>No offers found matching your criteria.</p></div>';
+                    return;
+                }
+                
+                offersGrid.innerHTML = filteredOffers.map(offer => {
+                    const discountPercent = Math.round(
+                        ((offer.original_price - offer.discount_price) / offer.original_price) * 100
+                    );
+                    
+                    return `
+                        <div class="offer-card" onclick="window.location.href='product-details.html?id=${offer.id}'">
+                            <img src="${offer.image_url || 'https://via.placeholder.com/280x280?text=No+Image'}" 
+                                 alt="${offer.title}" class="offer-image">
+                            <div class="offer-content">
+                                <h3 class="offer-title">${offer.title}</h3>
+                                <p class="offer-vendor">
+                                    <i class="fas fa-store"></i> ${offer.vendors.shop_name}
+                                </p>
+                                <div class="offer-pricing">
+                                    <span class="offer-price">₹${offer.discount_price}</span>
+                                    <span class="offer-original-price">₹${offer.original_price}</span>
+                                    <span class="offer-discount">${discountPercent}% off</span>
+                                </div>
+                                <p class="offer-location">
+                                    <i class="fas fa-map-marker-alt"></i> ${offer.vendors.shop_address}
+                                </p>
+                                <button class="btn-add-cart" onclick="event.stopPropagation(); addToCart('${offer.id}')">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                
+            } catch (error) {
+                console.error('Error loading offers:', error);
+                offersGrid.innerHTML = '<p>Error loading offers. Please try again later.</p>';
+            }
+        }
+        
+        // Add to cart function
+        async function addToCart(offerId) {
+            if (!currentUser) {
+                alert('Please login to add items to cart');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            try {
+                const { data: existing } = await supabaseClient
+                    .from('cart')
+                    .select('*')
+                    .eq('user_id', currentUser.id)
+                    .eq('offer_id', offerId)
+                    .single();
+                
+                if (existing) {
+                    const { error } = await supabaseClient
+                        .from('cart')
+                        .update({ quantity: existing.quantity + 1 })
+                        .eq('id', existing.id);
+                    if (error) throw error;
+                } else {
+                    const { error } = await supabaseClient
+                        .from('cart')
+                        .insert({ user_id: currentUser.id, offer_id: offerId, quantity: 1 });
+                    if (error) throw error;
+                }
+                
+                await updateCartBadge();
+                alert('Item added to cart!');
+            } catch (error) {
+                console.error('Error adding to cart:', error);
+                alert('Error adding to cart. Please try again.');
+            }
+        }
+        
+        function applyFilters() {
+            loadOffers();
+        }
+        
+        function clearFilters() {
+            document.getElementById('categoryFilter').value = '';
+            document.getElementById('priceMin').value = '';
+            document.getElementById('priceMax').value = '';
+            document.getElementById('discountFilter').value = '0';
+            window.history.replaceState({}, document.title, 'offers.html');
+            loadOffers();
+        }
+        
+        // Search functionality
+        document.getElementById('searchBtn').addEventListener('click', () => {
+            const query = document.getElementById('searchInput').value.trim();
+            if (query) {
+                window.location.href = `offers.html?search=${encodeURIComponent(query)}`;
+            }
+        });
+        
+        document.getElementById('searchInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const query = document.getElementById('searchInput').value.trim();
+                if (query) {
+                    window.location.href = `offers.html?search=${encodeURIComponent(query)}`;
+                }
+            }
+        });
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCategories();
+            loadOffers();
+        });
+    </script>
+</body>
+</html>

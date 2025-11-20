@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - OfferHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html" style="text-decoration: none; color: white;">
+                        <h1><i class="fas fa-tag"></i> OfferHub</h1>
+                        <p class="tagline">Explore Local Deals</p>
+                    </a>
+                </div>
+                
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search for offers, shops, products...">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <nav class="nav-menu">
+                    <a href="login.html" id="loginBtn" class="nav-link">Login</a>
+                    <a href="profile.html" id="userProfile" class="nav-link" style="display:none;">
+                        <i class="fas fa-user"></i> <span id="userName"></span>
+                    </a>
+                    <a href="cart.html" class="nav-link">
+                        <i class="fas fa-shopping-cart"></i> Cart
+                        <span class="cart-badge" id="cartBadge">0</span>
+                    </a>
+                    <a href="vendor-dashboard.html" class="nav-link vendor-link" style="display:none;">
+                        <i class="fas fa-store"></i> Vendor
+                    </a>
+                    <button id="logoutBtn" class="btn-logout" style="display:none;">Logout</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div id="cartContainer" style="margin: 40px 0;">
+            <div class="loading"><div class="spinner"></div></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About OfferHub</h3>
+                    <p>Your one-stop platform to discover local deals and offers from vendors near you.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 OfferHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

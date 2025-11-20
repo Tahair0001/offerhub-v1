@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - OfferHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .product-details {
+            background: white;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 4px;
+        }
+        .product-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .product-image-section {
+            position: sticky;
+            top: 80px;
+            height: fit-content;
+        }
+        .product-main-image {
+            width: 100%;
+            height: 500px;
+            object-fit: contain;
+            background: var(--bg-light);
+            border-radius: 4px;
+            padding: 20px;
+        }
+        .product-info-section {
+            padding: 20px 0;
+        }
+        .breadcrumb {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        .product-title {
+            font-size: 28px;
+            font-weight: 500;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .rating-badge {
+            background: var(--success);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .product-pricing {
+            margin-bottom: 25px;
+        }
+        .price-main {
+            font-size: 36px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-right: 15px;
+        }
+        .price-original {
+            font-size: 24px;
+            color: var(--text-light);
+            text-decoration: line-through;
+            margin-right: 15px;
+        }
+        .price-discount {
+            font-size: 20px;
+            color: var(--success);
+            font-weight: 600;
+        }
+        .product-vendor {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 4px;
+            margin-bottom: 25px;
+        }
+        .vendor-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .vendor-address {
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        .btn-view-map {
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 2px;
+            cursor: pointer;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .product-actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid var(--border-color);
+            padding: 5px;
+            border-radius: 2px;
+        }
+        .quantity-btn {
+            background: var(--bg-light);
+            border: none;
+            width: 35px;
+            height: 35px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .quantity-input {
+            width: 50px;
+            text-align: center;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .btn-add-to-cart {
+            flex: 1;
+            background: var(--secondary-color);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 2px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-add-to-cart:hover {
+            background: #e68f00;
+        }
+        .product-description {
+            margin-bottom: 30px;
+        }
+        .description-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+        .description-content {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+        .offer-validity {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 4px;
+            border-left: 4px solid var(--secondary-color);
+            margin-bottom: 25px;
+        }
+        @media (max-width: 968px) {
+            .product-container {
+                grid-template-columns: 1fr;
+            }
+            .product-image-section {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html" style="text-decoration: none; color: white;">
+                        <h1><i class="fas fa-tag"></i> OfferHub</h1>
+                        <p class="tagline">Explore Local Deals</p>
+                    </a>
+                </div>
+                
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search for offers, shops, products...">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <nav class="nav-menu">
+                    <a href="login.html" id="loginBtn" class="nav-link">Login</a>
+                    <a href="profile.html" id="userProfile" class="nav-link" style="display:none;">
+                        <i class="fas fa-user"></i> <span id="userName"></span>
+                    </a>
+                    <a href="cart.html" class="nav-link">
+                        <i class="fas fa-shopping-cart"></i> Cart
+                        <span class="cart-badge" id="cartBadge">0</span>
+                    </a>
+                    <a href="vendor-dashboard.html" class="nav-link vendor-link" style="display:none;">
+                        <i class="fas fa-store"></i> Vendor
+                    </a>
+                    <button id="logoutBtn" class="btn-logout" style="display:none;">Logout</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="product-details">
+            <div id="productContainer">
+                <div class="loading"><div class="spinner"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About OfferHub</h3>
+                    <p>Your one-stop platform to discover local deals and offers from vendors near you.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="offers.html">Browse Offers</a></li>
+                        <li><a href="vendor-dashboard.html">Become a Vendor</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 OfferHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        let currentQuantity = 1;
+        
+        async function loadProductDetails() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const offerId = urlParams.get('id');
+    
+    if (!offerId) {
+        document.getElementById('productContainer').innerHTML = '<p>Product not found</p>';
+        return;
+    }
+    
+    try {
+        const { data: offer, error } = await window.supabaseClient
+            .from('offers')
+            .select(`
+                *,
+                vendors (
+                    shop_name,
+                    shop_address,
+                    location_url,
+                    shop_phone
+                ),
+                categories (
+                    name
+                )
+            `)
+            .eq('id', offerId)
+            .single();
+        
+        if (error) throw error;
+        
+        // ... rest of your code
+
+                
+                const discountPercent = Math.round(
+                    ((offer.original_price - offer.discount_price) / offer.original_price) * 100
+                );
+                
+                const validUntil = new Date(offer.valid_until).toLocaleDateString('en-IN', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+                
+                document.getElementById('productContainer').innerHTML = `
+                    <div class="breadcrumb">
+                        <a href="index.html">Home</a> / 
+                        <a href="offers.html">Offers</a> / 
+                        <span>${offer.title}</span>
+                    </div>
+                    
+                    <div class="product-container">
+                        <div class="product-image-section">
+                            <img src="${offer.image_url || 'https://via.placeholder.com/500x500?text=No+Image'}" 
+                                 alt="${offer.title}" class="product-main-image">
+                        </div>
+                        
+                        <div class="product-info-section">
+                            <h1 class="product-title">${offer.title}</h1>
+                            
+                            <div class="product-rating">
+                                <div class="rating-badge">
+                                    <i class="fas fa-star"></i> 4.3
+                                </div>
+                                <span class="text-light">2,451 ratings</span>
+                            </div>
+                            
+                            <div class="product-pricing">
+                                <span class="price-main">₹${offer.discount_price}</span>
+                                <span class="price-original">₹${offer.original_price}</span>
+                                <span class="price-discount">${discountPercent}% off</span>
+                            </div>
+                            
+                            <div class="offer-validity">
+                                <strong><i class="fas fa-clock"></i> Offer Valid Until:</strong> ${validUntil}
+                            </div>
+                            
+                            <div class="product-vendor">
+    <div class="vendor-name">
+        <i class="fas fa-store"></i> ${offer.vendors.shop_name}
+    </div>
+    <div class="vendor-address">
+        <i class="fas fa-map-marker-alt"></i>
+        ${offer.vendors.shop_address}
+    </div>
+    ${offer.vendors.shop_phone ? `
+        <div class="vendor-address">
+            <i class="fas fa-phone"></i>
+            ${offer.vendors.shop_phone}
+        </div>
+    ` : ''}
+    ${offer.vendors.location_url ? `
+        <a href="${offer.vendors.location_url}" target="_blank" class="btn-view-map" style="text-decoration: none;">
+            <i class="fas fa-map-marked-alt"></i> View Location on Map
+        </a>
+    ` : ''}
+</div>
+
+                            
+                            <div class="product-actions">
+                                <div class="quantity-selector">
+                                    <button class="quantity-btn" onclick="decreaseQuantity()">-</button>
+                                    <input type="text" class="quantity-input" id="quantity" value="1" readonly>
+                                    <button class="quantity-btn" onclick="increaseQuantity()">+</button>
+                                </div>
+                                <button class="btn-add-to-cart" onclick="addToCart('${offer.id}')">
+                                    <i class="fas fa-shopping-cart"></i> ADD TO CART
+                                </button>
+                            </div>
+                            
+                            <div class="product-description">
+                                <h3 class="description-title">Product Description</h3>
+                                <div class="description-content">
+                                    ${offer.description || 'No description available for this offer.'}
+                                </div>
+                            </div>
+                            
+                            ${offer.stock_quantity !== null ? `
+                                <div style="color: ${offer.stock_quantity > 0 ? 'var(--success)' : 'var(--danger)'}; font-weight: 600;">
+                                    ${offer.stock_quantity > 0 ? `In Stock (${offer.stock_quantity} available)` : 'Out of Stock'}
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+                
+                document.title = `${offer.title} - OfferHub`;
+                
+            } catch (error) {
+                console.error('Error loading product:', error);
+                document.getElementById('productContainer').innerHTML = '<p>Error loading product details.</p>';
+            }
+        }
+        
+        function increaseQuantity() {
+            currentQuantity++;
+            document.getElementById('quantity').value = currentQuantity;
+        }
+        
+        function decreaseQuantity() {
+            if (currentQuantity > 1) {
+                currentQuantity--;
+                document.getElementById('quantity').value = currentQuantity;
+            }
+        }
+        
+        async function addToCart(offerId) {
+            if (!currentUser) {
+                alert('Please login to add items to cart');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            try {
+                const { data: existing } = await supabaseClient
+                    .from('cart')
+                    .select('*')
+                    .eq('user_id', currentUser.id)
+                    .eq('offer_id', offerId)
+                    .single();
+                
+                if (existing) {
+                    const { error } = await supabaseClient
+                        .from('cart')
+                        .update({ quantity: existing.quantity + currentQuantity })
+                        .eq('id', existing.id);
+                    if (error) throw error;
+                } else {
+                    const { error } = await supabaseClient
+                        .from('cart')
+                        .insert({ 
+                            user_id: currentUser.id, 
+                            offer_id: offerId, 
+                            quantity: currentQuantity 
+                        });
+                    if (error) throw error;
+                }
+                
+                await updateCartBadge();
+                alert(`${currentQuantity} item(s) added to cart!`);
+                currentQuantity = 1;
+                document.getElementById('quantity').value = 1;
+            } catch (error) {
+                console.error('Error adding to cart:', error);
+                alert('Error adding to cart. Please try again.');
+            }
+        }
+        
+        function viewOnMap(lat, lng) {
+            window.open(`https://www.google.com/maps?q=${lat},${lng}`, '_blank');
+        }
+        
+        // Search functionality
+        document.getElementById('searchBtn').addEventListener('click', () => {
+            const query = document.getElementById('searchInput').value.trim();
+            if (query) {
+                window.location.href = `offers.html?search=${encodeURIComponent(query)}`;
+            }
+        });
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProductDetails();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OfferHub - Discover Local Deals & Offers</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1><i class="fas fa-tag"></i> OfferHub</h1>
+                    <p class="tagline">Explore Local Deals</p>
+                </div>
+                
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search for offers, shops, products...">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <nav class="nav-menu">
+                    <a href="login.html" id="loginBtn" class="nav-link">Login</a>
+                    <a href="#" id="userProfile" class="nav-link" style="display:none;">
+                        <i class="fas fa-user"></i> <span id="userName"></span>
+                    </a>
+                    <a href="cart.html" class="nav-link">
+                        <i class="fas fa-shopping-cart"></i> Cart
+                        <span class="cart-badge" id="cartBadge">0</span>
+                    </a>
+                    <a href="vendor-dashboard.html" class="nav-link vendor-link" style="display:none;">
+                        <i class="fas fa-store"></i> Vendor
+                    </a>
+                    <button id="logoutBtn" class="btn-logout" style="display:none;">Logout</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Discover Amazing Deals from Local Vendors</h2>
+                <p>Shop local, save big! Find exclusive offers from shops, malls, and showrooms near you</p>
+                <a href="offers.html" class="btn-primary">Browse Offers</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="container">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="categories-grid" id="categoriesGrid">
+                <!-- Categories will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Offers -->
+    <section class="offers-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Today's Hot Deals</h2>
+                <a href="offers.html" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="offers-grid" id="featuredOffers">
+                <!-- Offers will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title">Why Choose OfferHub?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Find Nearby Shops</h3>
+                    <p>Discover local vendors and their exclusive offers with map integration</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-percent"></i>
+                    <h3>Best Deals</h3>
+                    <p>Get access to exclusive discounts from your favorite local stores</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Verified Vendors</h3>
+                    <p>Shop confidently from verified local businesses</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Real-time Updates</h3>
+                    <p>Get notified about new offers and deals instantly</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About OfferHub</h3>
+                    <p>Your one-stop platform to discover local deals and offers from vendors near you.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="offers.html">Browse Offers</a></li>
+                        <li><a href="vendor-dashboard.html">Become a Vendor</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>For Vendors</h3>
+                    <ul>
+                        <li><a href="signup.html">Register Your Shop</a></li>
+                        <li><a href="vendor-dashboard.html">Vendor Dashboard</a></li>
+                        <li><a href="#">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 OfferHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
